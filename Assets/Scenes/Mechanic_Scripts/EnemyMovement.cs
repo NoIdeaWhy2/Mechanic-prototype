@@ -2,15 +2,40 @@ using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public float speed = 2f;
+
+    public float stoppingDistance = 5f;
+
+    public Transform player;
+
+private Rigidbody2D rb;
+
+    
     void Start()
     {
-        
+        rb = GetComponent<Rigidbody2D>(); 
     }
 
-    // Update is called once per frame
+
     void Update()
     {
-        
+        if (player == null)
+        {
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
+            return;
+
+        }
+        float distance = player.position.x - transform.position.x;
+
+        if (distance > stoppingDistance)
+
+            rb.linearVelocity = new Vector2(speed, rb.linearVelocity.y);
+        else if (distance < -stoppingDistance)
+            rb.linearVelocity = new Vector2(-speed, rb.linearVelocity.y);
+
+        else
+
+            rb.linearVelocity = new Vector2(0, rb.linearVelocity.y);
     }
-}
+}  
+

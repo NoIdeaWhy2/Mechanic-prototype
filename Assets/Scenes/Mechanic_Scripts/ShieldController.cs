@@ -1,16 +1,24 @@
+
 using UnityEngine;
 
 public class ShieldController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
+    public Transform shield;
+    public Transform gun;
+    public bool isBlocking = false; 
+
     void Update()
     {
-        
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            isBlocking = !isBlocking;
+
+            Vector3 position = shield.localPosition;
+
+            shield.localPosition = gun.localPosition;
+
+            gun.localPosition = position; 
+        }
     }
 }

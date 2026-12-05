@@ -247,6 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Weapon
   firePoint: {fileID: 97148344}
   bulletprefab: {fileID: 667899770729271542, guid: 473a6af75611dab48b98a04d7d7d7906, type: 3}
+  shieldController: {fileID: 77143165}
 --- !u!114 &77143161
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,6 +261,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 100
+  shieldController: {fileID: 77143165}
+--- !u!114 &77143165
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 77143150}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 99d6286523dfd4348b3e27e363f7033b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShieldController
+  shield: {fileID: 1230521370}
+  gun: {fileID: 577177351}
+  isBlocking: 0
 --- !u!1 &97148343
 GameObject:
   m_ObjectHideFlags: 0
@@ -903,6 +920,16 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
   CustomBlends: {fileID: 0}
+--- !u!4 &525239121 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4490961579411260078, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+  m_PrefabInstance: {fileID: 1998168125}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &577177351 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4490961579411260078, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+  m_PrefabInstance: {fileID: 1741277186}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1323,6 +1350,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!4 &1230521370 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5150413989621632176, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+  m_PrefabInstance: {fileID: 1741277186}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1404440893
 GameObject:
   m_ObjectHideFlags: 0
@@ -1643,6 +1675,11 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 2}
   m_EdgeRadius: 0
+--- !u!4 &1475400401 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5150413989621632176, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+  m_PrefabInstance: {fileID: 1998168125}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1734648396
 GameObject:
   m_ObjectHideFlags: 0
@@ -1802,6 +1839,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1025630298301487372, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 77143161}
+    - targetCorrespondingSourceObject: {fileID: 1025630298301487372, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 77143165}
   m_SourcePrefab: {fileID: 100100000, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
 --- !u!1 &1742050345
 GameObject:
@@ -2335,6 +2375,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 1025630298301487372, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2053573659}
+    - targetCorrespondingSourceObject: {fileID: 1025630298301487372, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2053573663}
+    - targetCorrespondingSourceObject: {fileID: 1025630298301487372, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2053573664}
   m_SourcePrefab: {fileID: 100100000, guid: 3af0088d794bd284e88429f89fc0ea8a, type: 3}
 --- !u!1 &2053573651 stripped
 GameObject:
@@ -2359,6 +2405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   health: 100
+  enemyShield: {fileID: 2053573664}
 --- !u!114 &2053573659
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2374,6 +2421,38 @@ MonoBehaviour:
   firepoint: {fileID: 357380149}
   bulletprefab: {fileID: 667899770729271542, guid: dcbb6e679067ddd499815476d4ae37b8, type: 3}
   fireRate: 2
+--- !u!114 &2053573663
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053573651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c7fe188c2dfcb4184ead88ab46c43d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
+  speed: 2
+  stoppingDistance: 5
+  player: {fileID: 77143156}
+--- !u!114 &2053573664
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2053573651}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1866b1ca9bbd2ee46935249490dfd72f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyShield
+  shield: {fileID: 1475400401}
+  gun: {fileID: 525239121}
+  isBlocking: 0
+  attackTime: 6
+  blocktime: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

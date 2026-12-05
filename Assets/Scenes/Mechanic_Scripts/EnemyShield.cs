@@ -27,6 +27,13 @@ public class EnemyShield : MonoBehaviour
         if (timer <= 0)
         {
             isBlocking = !isBlocking;
+
+            Vector3 temp = shield.localPosition;
+            shield.localPosition = gun.localPosition;
+            gun.localPosition = temp; 
+
+
+
             if (isBlocking)
             {
                 timer = blocktime;

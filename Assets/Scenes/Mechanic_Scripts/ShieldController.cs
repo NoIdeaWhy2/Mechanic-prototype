@@ -1,24 +1,19 @@
-
 using UnityEngine;
 
 public class ShieldController : MonoBehaviour
 {
-
     public Transform shield;
     public Transform gun;
-    public bool isBlocking = false; 
+    public bool isBlocking = false;
 
-    void Update()
+    public void ToggleBlock()
     {
-        if (Input.GetKeyDown(KeyCode.E))
-        {
-            isBlocking = !isBlocking;
+        isBlocking = !isBlocking;
 
-            Vector3 position = shield.localPosition;
+        Vector3 position = shield.localPosition;
 
-            shield.localPosition = gun.localPosition;
+        shield.localPosition = gun.localPosition;
 
-            gun.localPosition = position; 
-        }
+        gun.localPosition = position;
     }
 }

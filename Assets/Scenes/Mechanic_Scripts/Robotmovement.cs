@@ -5,6 +5,8 @@ public class Robotmovement : MonoBehaviour
     public float speed = 5f;
     private float direction = 0f;
     private Rigidbody2D player;
+    public static float mobileDirection = 0f;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -16,8 +18,13 @@ public class Robotmovement : MonoBehaviour
     void Update()
     {
         direction = Input.GetAxis("Horizontal");
+       
+        if (mobileDirection != 0f)
+        {
+            direction = mobileDirection;
+        }
 
-        if(direction > 0f) {
+        if (direction > 0f) {
             player.linearVelocity = new Vector2(direction * speed, player.linearVelocity.y);
         } 
         else if(direction < 0f){

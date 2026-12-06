@@ -6,6 +6,8 @@ public class JunkyardTimer : MonoBehaviour
     public float timeRemaining = 30f;
     private bool timerRunning = true;
     public TMP_Text timerText;
+    public GameObject craftingMenu;
+
 
     void Update()
     {
@@ -22,6 +24,7 @@ public class JunkyardTimer : MonoBehaviour
                 timerRunning = false;
 
                 Debug.Log("Crafting");
+                craftingMenu.SetActive(true);
             }
         }
     }

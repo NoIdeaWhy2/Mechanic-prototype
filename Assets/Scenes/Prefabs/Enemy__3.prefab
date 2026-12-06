@@ -390,7 +390,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8448dfe67800d4d469b798be1bf634b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
-  health: 100
+  health: 500
   enemyShield: {fileID: 7133734486620805147}
 --- !u!114 &4460606600073241193
 MonoBehaviour:
@@ -406,7 +406,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooting
   firepoint: {fileID: 6689113188354263563}
   bulletprefab: {fileID: 667899770729271542, guid: dcbb6e679067ddd499815476d4ae37b8, type: 3}
-  fireRate: 2
+  fireRate: 0.5
+  enemyShield: {fileID: 0}
+  shootingRange: 15
 --- !u!114 &3870988400625466621
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -419,8 +421,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15c7fe188c2dfcb4184ead88ab46c43d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyMovement
-  speed: 2
-  stoppingDistance: 5
+  speed: 5
+  stoppingDistance: 4.5
   player: {fileID: 0}
 --- !u!114 &7133734486620805147
 MonoBehaviour:
@@ -437,8 +439,8 @@ MonoBehaviour:
   shield: {fileID: 6616564200479569204}
   gun: {fileID: 8066973649226825086}
   isBlocking: 0
-  attackTime: 6
-  blocktime: 1
+  attackTime: 2
+  blocktime: 2.5
 --- !u!1 &6750401025642653035
 GameObject:
   m_ObjectHideFlags: 0
